@@ -1,0 +1,20 @@
+# Registers the KangooZE app reads only when set to the AESC battery (Kangoo ZE 22, up to 2017).
+# See KANGOO_Fields.csv for the columns and where names and scaling come from.
+# In the 2101 answer this battery controller places its values 16 bits further than the
+# layout CanZE describes; names are those of the value the app reads at the shifted place.
+#
+# LBC
+,7bb,192,207,.01,0,2,kW,2101,6101,4,Input possible power
+,7bb,208,223,.01,0,2,kW,2101,6101,4,Output possible power
+,7bb,240,255,.01,0,2,V,2101,6101,4,12V battery voltage
+,7bb,304,335,.0001,0,2,%,2101,6101,4,User SOC
+,7bb,96,111,.01,0,2,V,2103,6103,4,Maximum cell voltage
+,7bb,112,127,.01,0,2,V,2103,6103,4,Minimum cell voltage
+,7bb,48,63,.01,0,2,%,2103,6103,104,SOC of the cell with the highest voltage
+# The four module temperatures (2104 bits 32, 56, 80, 104) are in CanZE's main table,
+# mislabelled there "Cell n Balancing switch".
+,7bb,80,87,.5,0,1,%,2161,6161,4,Battery state of health (minimal)
+#
+# PEB
+,77e,24,39,1,0,0,A,22301d,62301d,104,Power train current
+,77e,24,39,1,0,0,V,22300e,62300e,4,DC high voltage

@@ -1,0 +1,15 @@
+# Registers the KangooZE app reads only when set to the LG battery (Kangoo ZE 33, 2017 on).
+# See KANGOO_Fields.csv for the columns and where names and scaling come from.
+# The battery controller answers with the same layout as the ZOE's.
+#
+# LBC
+,7bb,176,191,.01,0,2,kW,2101,6101,4,Input possible power
+,7bb,192,207,.01,0,2,kW,2101,6101,4,Output possible power
+,7bb,224,239,.01,0,2,V,2101,6101,4,12V battery voltage
+,7bb,288,319,.0001,0,2,%,2101,6101,4,User SOC
+,7bb,592,599,1,40,0,°C,2104,6104,4,Minimum battery temperature
+,7bb,608,615,1,40,0,°C,2104,6104,4,Maximum battery temperature
+,7bb,72,79,.5,0,1,%,2161,6161,4,Battery state of health (average)
+#
+# EVC
+,7ec,24,39,.5,32768,1,A,223042,623042,4,HV inverter current

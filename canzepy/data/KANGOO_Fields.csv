@@ -1,0 +1,39 @@
+# Registers the KangooZE Android app (v4.0.5, https://github.com/Christiaan-Ghijselinck/KangooZE-apk)
+# reads on every Kangoo ZE, whatever its battery. Same columns as CanZE's tables:
+# SID, ID (hex), startBit, endBit, resolution, offset, decimals, unit, requestID, responseID, options, name, list
+#
+# Which registers and bits are read comes from that app. Names and scaling come from
+# the CanZE definition of the same bits; "unidentified" marks bits the app reads but
+# CanZE does not describe, given raw. Registers CanZE's main table already has for the
+# Kangoo are not repeated here. Options: 4 = Kangoo, 104 = signed, 204 = string.
+#
+# EVC
+,7ec,24,39,.01,0,2,km/h,222050,622050,4,Displayed vehicle speed
+,7ec,31,31,1,0,0,,22200e,62200e,4,Key state,0:key off;1:key on
+,7ec,24,47,.001,0,3,kWh,2233dc,6233dc,4,Energy consumed
+,7ec,24,39,1,0,0,,22336c,62336c,4,Quick Drop operating counter
+,7ec,24,31,1,0,0,,223347,623347,4,EVC 223347 (unidentified)
+,7ec,31,31,1,0,0,,2233fe,6233fe,4,Peltier fan control order,0:no control;1:control activated
+,7ec,24,39,1,0,0,Hz,22341e,62341e,4,Battery cooling external fan speed (Peltier)
+,7ec,24,39,1,0,0,,22341f,62341f,4,EVC 22341f (unidentified)
+,7ec,24,31,1,40,0,°C,2233b1,6233b1,4,External temperature
+,7ec,30,31,1,0,0,,22330c,62330c,4,HV network insulation level,0:No insulation failure;1:Insulation failure level 1;2:Insulation failure level 2;3:Unavailable insulation detection
+,7ec,24,39,100,0,0,Ohm,2233ee,6233ee,4,Insulation resistance
+,7ec,24,31,1,40,0,°C,223307,623307,4,Heat water temperature
+,7ec,16,151,1,0,0,,2181,6181,204,VIN
+#
+# PEB
+,77e,31,31,1,0,0,,22301c,62301c,4,Inverter activation,0:Inverter off;1:Inverter on
+,77e,28,51,1,0,0,km,223008,623008,4,Distance totalizer
+,77e,24,39,1,0,0,A,223013,623013,104,DCDC current output
+,77e,24,39,1,0,0,°C,22302c,62302c,104,Stator temperature
+# CanZE reads only bits 24-31 here; the app reads 16 bits, as for the DCDC temperature. Scale assumed equal to that one.
+,77e,24,39,0.015625,0,2,°C,22302b,62302b,4,Inverter temperature (16 bit - scale assumed)
+#
+# LBC
+,7bb,16,31,1,0,0,,2161,6161,4,LBC 2161 bits 16-31 (unidentified)
+,7bb,32,47,1,0,0,,2161,6161,4,LBC 2161 bits 32-47 (unidentified)
+,7bb,88,119,1,0,0,km,2161,6161,4,Battery mileage
+,7bb,168,183,1,0,0,,2161,6161,4,LBC 2161 bits 168-183 (unidentified)
+,7bb,16,31,1,0,0,,2166,6166,4,Quick charge counter
+,7bb,32,47,1,0,0,,2166,6166,4,Normal charge counter
